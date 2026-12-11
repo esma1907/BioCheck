@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Anatomi | BioCheck</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/kitap.css">
+</head>
+<body data-page="anatomi">
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="tag">🦴 Anatomi</span>
+        <h1><span class="grad-text">Anatomi</span></h1>
+        <p>İnsan vücudunun yapısını sistem sistem keşfet. Sol menüden bir sistem seç, okuduktan sonra &quot;Konuyu tamamladım&quot; diyerek ilerlemeni MyPart'a kaydet.</p>
+      </div>
+    </section>
+
+    <div class="container topic-layout">
+      <aside class="card topic-sidebar">
+        <input id="topicSearch" class="topic-search" type="search" placeholder="Konu veya terim ara...">
+        <small class="muted" id="topicProgressText" style="padding:0 10px"></small>
+        <div class="progress-mini"><i id="topicProgress" style="width:0"></i></div>
+        <h4>Konular</h4>
+        <div id="topicList"></div>
+      </aside>
+      <article class="topic-content" id="topicContent"></article>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/content-anatomi.js"></script>
+  <script src="assets/book/toc.js"></script>
+  <script src="assets/book/toc-tr.js"></script>
+  <script src="js/topics.js"></script>
+</body>
+</html>

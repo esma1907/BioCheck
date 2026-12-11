@@ -1,0 +1,12 @@
+# Bağımlılıklar (npm install ile yeniden indirilir)
+node_modules/
+package-lock.json
+
+# Sistem ve editör dosyaları
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+
+# Ortam değişkenleri (şifreler)
+.env

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Canlı Gösterim – 3D İnsan Vücudu | BioCheck</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/viewer.css">
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+      "three-mesh-bvh": "https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.8/build/index.module.js"
+    }
+  }
+  </script>
+</head>
+<body data-page="canli">
+  <main class="viewer-page">
+    <div class="viewer-shell">
+      <aside class="v-panel">
+        <h3>Katmanlar</h3>
+        <div class="layer-list" id="layerList">
+          <label class="layer"><span class="dot" style="color:#5fd3ff;background:#5fd3ff"></span>Deri<input type="checkbox" data-layer="deri" checked><span class="sw"></span></label>
+          <label class="layer"><span class="dot" style="color:#f1ead8;background:#f1ead8"></span>İskelet<input type="checkbox" data-layer="iskelet" checked><span class="sw"></span></label>
+          <label class="layer"><span class="dot" style="color:#e2504f;background:#e2504f"></span>Kas<input type="checkbox" data-layer="kas" checked><span class="sw"></span></label>
+          <label class="layer"><span class="dot" style="color:#f0a37f;background:#f0a37f"></span>Organlar<input type="checkbox" data-layer="organ" checked><span class="sw"></span></label>
+          <label class="layer"><span class="dot" style="color:#ffd84d;background:#ffd84d"></span>Sinir<input type="checkbox" data-layer="sinir" checked><span class="sw"></span></label>
+          <label class="layer"><span class="dot" style="color:#ff3b4e;background:#ff3b4e"></span>Dolaşım<input type="checkbox" data-layer="dolasim" checked><span class="sw"></span></label>
+          <label class="layer"><span class="dot" style="color:#9b8cff;background:#9b8cff"></span>Eklem ve bağlar<input type="checkbox" data-layer="eklem" checked><span class="sw"></span></label>
+          <label class="layer"><span class="dot" style="color:#3dff5a;background:#3dff5a"></span>Lenf sistemi<input type="checkbox" data-layer="lenf" checked><span class="sw"></span></label>
+        </div>
+
+        <h3>Hızlı Görünüm</h3>
+        <div class="preset-grid" id="presets">
+          <button class="btn btn-ghost" data-preset="tum">✨ Tümü</button>
+          <button class="btn btn-ghost" data-preset="iskelet">🦴 İskelet</button>
+          <button class="btn btn-ghost" data-preset="kas">💪 Kas</button>
+          <button class="btn btn-ghost" data-preset="sinir">⚡ Sinir</button>
+          <button class="btn btn-ghost" data-preset="dolasim">❤️ Dolaşım</button>
+          <button class="btn btn-ghost" data-preset="organ">🫁 Organlar</button>
+        </div>
+
+        <small class="muted" style="display:block;font-size:.78rem;line-height:1.4;margin-top:10px">Z-Anatomy atlası · 2.800+ yapı. Katman açıldıkça ilgili sistem yüklenir.</small>
+
+        <h3>Anatomi</h3>
+        <div class="segment" id="sexSwitch">
+          <button data-sex="erkek" class="on">♂ Erkek</button>
+          <button data-sex="kadin">♀ Kadın</button>
+        </div>
+
+        <h3>Deri saydamlığı</h3>
+        <input type="range" class="slider" id="skinOpacity" min="0" max="100" value="45" style="--p:45%">
+
+        <h3>Yapılar <small id="partCount" class="muted"></small></h3>
+        <input type="search" id="partSearch" class="part-search" placeholder="Organ veya yapı ara...">
+        <div class="part-list" id="partList"></div>
+      </aside>
+
+      <section class="v-stage" id="stage">
+        <div class="v-loading" id="loading"><div><div class="ring"></div>3D vücut modeli hazırlanıyor...</div></div>
+        <span class="scan-corner tl"></span><span class="scan-corner tr"></span><span class="scan-corner bl"></span><span class="scan-corner br"></span>
+        <div class="hud-title"><b>BIOCHECK · 3D ANATOMİ</b><small id="hudSub">ERKEK · ORGANLAR</small></div>
+        <div class="hud-hint" id="hint">🖱️ Sürükle: döndür · Tekerlek: yakınlaştır · Sağ tık: kaydır · Tıkla: organı seç</div>
+        <div class="v-tooltip" id="tooltip"></div>
+        <div class="v-progress hidden" id="vProgress"></div>
+        <div class="v-attrib" id="attribution">3D modeller: <a href="https://www.z-anatomy.com/" target="_blank" rel="noopener">Z-Anatomy</a> (CC BY-SA 4.0) · <a href="https://lifesciencedb.jp/bp3d/" target="_blank" rel="noopener">BodyParts3D</a>, DBCLS (CC BY-SA 2.1 JP) · Tanımlar: Wikipedia (CC BY-SA 3.0) · Bu bölüm CC BY-NC-SA 4.0</div>
+
+        <div class="v-toolbar">
+          <button id="btnRotate" data-tip="Otomatik döndür">🔄</button>
+          <button id="btnFocus" class="on" data-tip="Seçilene odaklan">🎯</button>
+          <button id="btnFront" data-tip="Önden bak">⬆️</button>
+          <button id="btnSide" data-tip="Yandan bak">↔️</button>
+          <button id="btnReset" data-tip="Görünümü sıfırla">🏠</button>
+          <button id="btnShot" data-tip="Ekran görüntüsü al">📸</button>
+          <button id="btnFull" data-tip="Tam ekran">⛶</button>
+        </div>
+
+        <aside class="info-panel" id="infoPanel">
+          <button class="close" id="infoClose" aria-label="Kapat">✕</button>
+          <div id="infoBody"></div>
+        </aside>
+      </section>
+    </div>
+
+    <div class="organ-modal" id="organModal">
+      <div class="box">
+        <div class="stage3d" id="modalStage">
+          <button class="x" id="modalClose" aria-label="Kapat">✕</button>
+          <div class="zoom">
+            <button id="zIn" title="Yakınlaştır">＋</button>
+            <button id="zOut" title="Uzaklaştır">－</button>
+            <button id="zSpin" title="Döndür / durdur">⟳</button>
+          </div>
+        </div>
+        <div class="side" id="modalSide"></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/organ-data.js"></script>
+  <script>
+    if (location.protocol === 'file:') document.getElementById('loading').innerHTML = '<div class="v-error">⚠️ 3D model, dosyaya çift tıklanarak açıldığında yüklenemez.<br>Siteyi Node.js sunucusundan aç: <b>node-server</b> klasöründe <code>npm start</code>, sonra <b>http://localhost:3000</b></div>';
+  </script>
+  <script type="module" src="js/viewer3d.js"></script>
+</body>
+</html>

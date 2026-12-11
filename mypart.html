@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyPart – Profilim | BioCheck</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="mypart">
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="tag">🏅 MyPart</span>
+        <h1><span class="grad-text">Öğrenme panelim</span></h1>
+        <p>Tamamladığın konular, test başarın, rozetlerin, günlük serin, favori organların ve kişisel istatistiklerin burada.</p>
+      </div>
+    </section>
+
+    <div class="container dash">
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="profile-card">
+            <div class="avatar" id="avatar">👤</div>
+            <div style="flex:1;min-width:200px">
+              <h2 id="userName">Misafir Öğrenci</h2>
+              <p class="muted" id="userInfo">Verilerin bu tarayıcıda saklanıyor.</p>
+            </div>
+            <button class="btn btn-ghost btn-sm hidden" id="logoutBtn">Çıkış yap</button>
+          </div>
+          <div class="grid grid-4" style="margin-top:22px" id="kpis"></div>
+        </div>
+
+        <div class="card" id="authCard">
+          <div class="auth-tabs"><button class="on" data-tab="login">Giriş yap</button><button data-tab="register">Kayıt ol</button></div>
+          <form id="loginForm">
+            <div class="field"><label>Kullanıcı adı veya e-posta</label><input class="input" name="username" required></div>
+            <div class="field"><label>Şifre</label><input class="input" type="password" name="password" required></div>
+            <button class="btn btn-primary" style="width:100%">Giriş yap</button>
+          </form>
+          <form id="registerForm" class="hidden">
+            <div class="field"><label>Kullanıcı adı</label><input class="input" name="username" minlength="3" required></div>
+            <div class="field"><label>E-posta</label><input class="input" type="email" name="email" required></div>
+            <div class="field"><label>Şifre (en az 6 karakter)</label><input class="input" type="password" name="password" minlength="6" required></div>
+            <button class="btn btn-primary" style="width:100%">Hesap oluştur</button>
+          </form>
+          <p class="notice" id="authMsg" style="margin-top:12px">Giriş yaparsan ilerlemen MySQL veritabanına kaydedilir ve her cihazdan erişebilirsin.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:22px">
+        <div class="card">
+          <h3>🔥 Günlük öğrenme serisi</h3>
+          <div style="display:flex;align-items:baseline;gap:10px;margin:10px 0 16px"><b style="font-size:3rem;font-family:'Space Grotesk'" class="grad-text" id="streakNum">0</b><span class="muted">gün üst üste</span></div>
+          <div class="streak-cal" id="streakCal"></div>
+          <p class="muted" style="font-size:.85rem;margin-top:10px">Son 28 gün · Konu okumak, test çözmek veya 3D modeli incelemek seriyi sürdürür.</p>
+        </div>
+        <div class="card">
+          <h3>📈 Test başarı yüzdesi</h3>
+          <div id="chartBox" style="margin-top:12px"></div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:22px">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px">
+          <h3>🏅 Kazanılan rozetler</h3><span class="tag" id="badgeCount"></span>
+        </div>
+        <div class="badges-grid" id="badges"></div>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:22px">
+        <div class="card">
+          <h3>✅ Tamamlanan konular</h3>
+          <div id="topicsBox" style="margin-top:12px"></div>
+        </div>
+        <div class="card">
+          <h3>⭐ Favori organlar</h3>
+          <div class="fav-list" id="favs" style="margin-top:12px"></div>
+          <h3 style="margin-top:26px">🏆 Liderlik tablosu</h3>
+          <div id="leaderboard" class="muted" style="margin-top:8px">Node.js sunucusu çalışınca en başarılı kullanıcılar burada görünür.</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:22px">
+        <h3>📊 Kişisel öğrenme istatistikleri</h3>
+        <div class="grid grid-4" style="margin:16px 0 22px" id="stats"></div>
+        <div class="bar-chart" id="catBars"></div>
+        <div style="text-align:right;margin-top:20px"><button class="btn btn-ghost btn-sm" id="resetBtn">🗑️ Bu tarayıcıdaki verileri sıfırla</button></div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/organ-data.js"></script>
+  <script src="js/mypart.js"></script>
+</body>
+</html>

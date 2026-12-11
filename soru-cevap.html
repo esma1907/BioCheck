@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Soru&amp;Cevap | BioCheck</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="soru">
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="tag">📝 Soru&amp;Cevap</span>
+        <h1><span class="grad-text">Kendini test et</span></h1>
+        <p>500 soruluk Türkçe bankadan ya da OpenStax ders kitabının Türkçeye çevrilmiş 688 bölüm sonu sorusundan her seferinde rastgele seçilen sorularla zamanlı test çöz. Süreyi ve soru sayısını kaydırıcıları sürükleyerek belirle.</p>
+      </div>
+    </section>
+
+    <div class="container quiz-wrap">
+      <section id="setup" class="quiz-setup">
+        <div class="card">
+          <h2 style="font-size:1.4rem;margin-bottom:6px">Test ayarları</h2>
+          <p class="muted" style="margin-bottom:10px">Kaydırıcıları fareyle sürükle.</p>
+
+          <div class="range-box">
+            <div class="range-head"><label>📚 Soru bankası</label></div>
+            <div class="cat-chips" id="bankChips" style="margin-top:8px"></div>
+            <small class="muted" id="bankNote" style="display:block;margin-top:6px"></small>
+          </div>
+
+          <div class="range-box">
+            <div class="range-head"><label for="timeRange">⏱️ Süre</label><span class="range-value"><span id="timeVal">20</span><small>dakika</small></span></div>
+            <input type="range" id="timeRange" class="slider" min="10" max="30" step="1" value="20">
+            <div class="range-scale"><span>10 dk</span><span>20 dk</span><span>30 dk</span></div>
+          </div>
+
+          <div class="range-box">
+            <div class="range-head"><label for="countRange">❓ Soru sayısı</label><span class="range-value"><span id="countVal">25</span><small>soru</small></span></div>
+            <input type="range" id="countRange" class="slider" min="10" max="50" step="1" value="25">
+            <div class="range-scale"><span>10</span><span>30</span><span>50</span></div>
+          </div>
+
+          <label style="display:flex;gap:10px;align-items:center;font-weight:600;margin-bottom:18px;cursor:pointer">
+            <input type="checkbox" id="instant" checked style="width:18px;height:18px;accent-color:#10b981"> Her sorudan sonra doğru cevabı ve açıklamayı göster
+          </label>
+
+          <button class="btn btn-primary" id="startBtn" style="width:100%;padding:16px">🚀 Testi Başlat</button>
+          <p class="muted" id="sourceInfo" style="font-size:.82rem;margin-top:10px;text-align:center"></p>
+        </div>
+
+        <div class="card">
+          <h3 style="margin-bottom:6px">Konular</h3>
+          <p class="muted" style="font-size:.9rem">Varsayılan: tüm konular karışık. İstersen yalnızca belirli sistemleri seç.</p>
+          <div class="cat-chips" id="catChips"></div>
+          <div class="notice" style="margin-top:18px">
+            <b>💡 Rozet ipucu:</b> Bir sistemin tüm konularını tamamlayıp o kategoride en az 15 doğru ve %70 başarıya ulaşırsan uzmanlık rozeti kazanırsın (ör. <b>Dolaşım Uzmanı</b>).
+          </div>
+          <div id="lastResult" style="margin-top:16px"></div>
+        </div>
+      </section>
+
+      <section id="quiz" class="hidden">
+        <div class="quiz-top">
+          <div class="timer" id="timer">⏱️ <span id="timeLeft">20:00</span></div>
+          <div class="q-progress">
+            <small id="qCounter">Soru 1 / 25</small>
+            <div class="bar"><i id="qBar" style="width:0"></i></div>
+          </div>
+          <button class="btn btn-ghost btn-sm" id="finishBtn">🏁 Testi bitir</button>
+        </div>
+        <div class="card q-card">
+          <div class="q-meta"><span class="tag" id="qCat"></span><small class="muted" id="qId"></small></div>
+          <h3 id="qText"></h3>
+          <div class="options" id="options"></div>
+          <div id="explain"></div>
+          <div class="quiz-nav">
+            <button class="btn btn-ghost" id="prevBtn">← Önceki</button>
+            <button class="btn btn-primary" id="nextBtn">Sonraki →</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="result" class="hidden"></section>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/questions-openstax.js"></script>
+  <script src="js/quiz.js"></script>
+</body>
+</html>

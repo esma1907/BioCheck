@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ders Kitabı (OpenStax) | BioCheck</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/kitap.css">
+</head>
+<body data-page="kitap">
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <span class="tag">📘 Ders Kitabı · Türkçe / English</span>
+        <h1><span class="grad-text">OpenStax</span> Anatomy &amp; Physiology</h1>
+        <p>28 bölüm, 198 ünite, 700+ şekil ve 3000+ terimlik sözlük. Her ünitenin hedefleri, Türkçe özeti ve tüm soruları Türkçe; ayrıntılı metin İngilizce aslıyla duruyor. Altı çizili terimlerin üzerine gel, tanımı gör. Bölüm sonundaki soruları burada çöz.</p>
+      </div>
+    </section>
+
+    <div class="container topic-layout book-layout">
+      <aside class="card topic-sidebar book-sidebar">
+        <input id="bookSearch" class="topic-search" type="search" placeholder="Başlık veya terim ara...">
+        <small class="muted" id="bookProgressText" style="padding:0 10px"></small>
+        <div class="progress-mini"><i id="bookProgress" style="width:0"></i></div>
+        <div id="glossHits"></div>
+        <div id="bookToc"></div>
+      </aside>
+      <article class="topic-content" id="bookContent">
+        <div class="card book-loading">Yükleniyor…</div>
+      </article>
+    </div>
+  </main>
+
+  <script src="js/store.js"></script>
+  <script src="js/main.js"></script>
+  <script src="assets/book/toc.js"></script>
+  <script src="assets/book/glossary.js"></script>
+  <script src="assets/book/toc-tr.js"></script>
+  <script src="assets/book/glossary-tr.js"></script>
+  <script src="assets/book/tr/index.js"></script>
+  <script src="js/kitap.js"></script>
+</body>
+</html>
